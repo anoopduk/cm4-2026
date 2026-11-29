@@ -25,3 +25,7 @@ participants; their source record is retained here for provenance.
 | --- | --- |
 | Arjun Ray | [CSIR-IGIB alumni portrait](https://www.igib.res.in/RCimages/alumniarjun.jpg) |
 | Amitabha Das | [NIT Mizoram faculty portrait](https://nitmz.ac.in/wp-content/uploads/2026/08/Amitabha.jpg) |
+
+## Venue photograph
+
+- `assets/poovar-resort-venue.png`: photograph supplied by the conference organiser for Venue & Transfers.
