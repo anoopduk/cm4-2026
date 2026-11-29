@@ -72,7 +72,7 @@ const days = await page.evaluate(() => {
         kind: item.classList.contains("entry-break") ? "break" : "event",
         time, label,
         chair: detail.replace(/^Chair:\s*/, ""),
-        posterRange: list.length ? `${list[0].number}–${list.at(-1).number}` : ""
+        posterCount: list.length
       });
     }
     return { name: text(day, ".day-name"), rows, posters };
@@ -99,7 +99,7 @@ const row = (r) => {
       return `<tr class="break"><td class="time">${esc(r.time)}</td><td class="caps">${esc(r.label)}</td></tr>`;
     default: {
       const chair = r.chair ? `<div><span class="caps red">Session chair</span> &nbsp;|&nbsp; <span class="red"><b>${esc(r.chair)}</b></span></div>` : "";
-      const posters = r.posterRange ? `<div class="note">Posters ${esc(r.posterRange)}: see poster list</div>` : "";
+      const posters = r.posterCount ? `<div class="note">${esc(r.posterCount)} posters: see poster list</div>` : "";
       return `<tr class="event"><td class="time">${esc(r.time)}</td><td><b>${esc(r.label)}</b>${chair}${posters}</td></tr>`;
     }
   }
