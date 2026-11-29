@@ -559,5 +559,21 @@
     "initials": "MS",
     "affiliation": "Schrödinger, India",
     "slug": "madhavi-sastry"
+  },
+  {
+    "name": "Manoj Kumar T. K.",
+    "sortKey": "Manoj Kumar T. K.",
+    "initials": "MKTK",
+    "affiliation": "Digital University Kerala",
+    "image": "manoj-kumar-tk.webp",
+    "profile": "https://duk.ac.in/personnel/manoj-kumar-t-k/"
+  },
+  {
+    "name": "Sherin D. R.",
+    "sortKey": "Sherin D. R.",
+    "initials": "SDR",
+    "affiliation": "Digital University Kerala",
+    "image": "sherin-dr.webp",
+    "profile": "https://duk.ac.in/personnel/sherin-d-r/"
   }
 ]

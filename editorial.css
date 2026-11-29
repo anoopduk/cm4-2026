@@ -68,4 +68,12 @@ h1,h2,h3,h4,h5{font-family:var(--serif);line-height:1.1;margin:0 0 .4em} h2{font
 @media(max-width:780px){.participant-group-research .participant-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.participant-group-research .participant-directory-grid{grid-template-columns:1fr}}
 
+/* Participants page heading and panoramic conference illustration */
+.participants-heading{display:grid;grid-template-columns:minmax(17rem,.9fr) minmax(0,1.4fr);align-items:center;gap:clamp(1rem,3vw,2rem);margin-bottom:1.4rem}
+.participants-heading .edition-title{margin:0}
+.participants-heading .edition-title h1{font-size:clamp(2.5rem,5vw,4.2rem)}
+.participants-heading-art{width:100%;overflow:hidden}
+.participants-heading-art img{width:100%;height:auto;aspect-ratio:3.3/1;max-height:11rem;object-fit:cover;object-position:center}
+@media(max-width:680px){.participants-heading{grid-template-columns:1fr;gap:.85rem}.participants-heading-art img{aspect-ratio:3.5/1;max-height:8rem}}
+
 .programme-search{margin:.8rem 0 1.2rem}.programme-search label{display:block;font-weight:650;margin-bottom:.35rem}.programme-search input{width:min(100%,34rem);border:1px solid var(--rule);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;padding:.65rem .8rem}.programme-search p{margin:.3rem 0;color:var(--muted)}.programme-search p:empty{margin:0}
