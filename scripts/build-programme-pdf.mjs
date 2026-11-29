@@ -81,8 +81,9 @@ const days = await page.evaluate(() => {
 
 const chairCell = (title, chair) => {
   const named = title && !/^Scientific session/i.test(title) ? `<b>${esc(title)}</b> &nbsp;|&nbsp; ` : "";
-  return `${named}<span class="caps">Session chair</span> &nbsp;|&nbsp; <b>${esc(chair)}</b>`;
+  return `${named}<span class="chair-label">Session chair</span> <span class="chair-name">${esc(chair)}</span>`;
 };
+const chairLabel = (chair) => chair.includes(" & ") ? "Session chairs" : "Session chair";
 
 let talkIndex = 0;
 const row = (r) => {
@@ -94,11 +95,11 @@ const row = (r) => {
       if (!r.affiliation && !r.title) return `<tr class="break"><td class="time">${esc(r.time)}</td><td class="caps">${esc(r.name)}</td></tr>`;
       return `<tr class="talk ${talkIndex++ % 2 ? "alt" : ""}"><td class="time">${esc(r.time)}</td><td><b>${esc(r.name)}</b>, ${esc(r.affiliation)}<div class="title">${esc(r.title)}</div></td></tr>`;
     case "lecture":
-      return `<tr class="event"><td class="time">${esc(r.time)}</td><td><b>${esc(r.label)} — ${esc(r.name)}, ${esc(r.affiliation)}</b>${r.chair ? ` &nbsp;|&nbsp; <span class="red">Chair: ${esc(r.chair)}</span>` : ""}<div class="title">${esc(r.title)}</div></td></tr>`;
+      return `<tr class="event"><td class="time">${esc(r.time)}</td><td><b>${esc(r.label)} — ${esc(r.name)}, ${esc(r.affiliation)}</b>${r.chair ? `<div class="chair-inline"><span class="chair-label">${chairLabel(r.chair)}</span> <span class="chair-name">${esc(r.chair)}</span></div>` : ""}<div class="title">${esc(r.title)}</div></td></tr>`;
     case "break":
       return `<tr class="break"><td class="time">${esc(r.time)}</td><td class="caps">${esc(r.label)}</td></tr>`;
     default: {
-      const chair = r.chair ? `<div><span class="caps red">Session chair</span> &nbsp;|&nbsp; <span class="red"><b>${esc(r.chair)}</b></span></div>` : "";
+      const chair = r.chair ? `<div class="chair-inline"><span class="chair-label">${chairLabel(r.chair)}</span> <span class="chair-name">${esc(r.chair)}</span></div>` : "";
       const posters = r.posterCount ? `<div class="note">${esc(r.posterCount)} posters: see poster list</div>` : "";
       return `<tr class="event"><td class="time">${esc(r.time)}</td><td><b>${esc(r.label)}</b>${chair}${posters}</td></tr>`;
     }
@@ -116,7 +117,7 @@ const posterPage = (day, session) => `
 <section class="posters">
   <h3>${esc(session.label)}</h3>
   <p>${esc(day.name)} 2026 &nbsp;|&nbsp; ${esc(session.time)} IST</p>
-  <p class="red"><span class="caps">Session chair</span> &nbsp;|&nbsp; <b>${esc(session.chair)}</b></p>
+  <p class="chair-line"><span class="chair-label">Session chair</span> <span class="chair-name">${esc(session.chair)}</span></p>
   <ol>${session.list.map((p) => `<li><b>${esc(p.number)}&nbsp; ${esc(p.title)}</b><span>${esc(p.byline)}</span></li>`).join("")}</ol>
 </section>`;
 
@@ -140,7 +141,11 @@ th { background: #17375e; color: #fff; text-align: left; text-transform: upperca
 td { padding: 1.3mm 2.2mm; border-bottom: 1px solid #b7c7d9; vertical-align: middle; }
 tr { break-inside: avoid; }
 td.time { width: 22mm; font-weight: 700; white-space: nowrap; }
-.chair td { background: #fde6d6; color: #a52a0a; }
+.chair td { background: #fff0e6; color: #712b13; border-top: 1px solid #bd6442; border-bottom: 2px solid #bd6442; }
+.chair-name { color: #712b13; font-size: 11pt; font-weight: 700; }
+.chair-label { color: #712b13; font-size: 8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.chair-inline { margin-top: .7mm; }
+.chair-line { margin: 0 0 2mm; }
 .talk td { background: #dfeaf6; } .talk.alt td { background: #e0f0ea; }
 .break td { background: #fdf2cf; }
 .event td { background: #e9e4f4; }
