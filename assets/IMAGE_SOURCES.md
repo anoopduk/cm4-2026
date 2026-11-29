@@ -28,4 +28,4 @@ participants; their source record is retained here for provenance.
 
 ## Venue photograph
 
-- `assets/poovar-resort-venue.png`: photograph supplied by the conference organiser for Venue & Transfers.
+- `assets/poovar-resort-venue.webp`: photograph supplied by the conference organiser for Venue & Transfers.

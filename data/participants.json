@@ -576,5 +576,13 @@
     "affiliation": "Digital University Kerala",
     "image": "sherin-dr.webp",
     "profile": "https://duk.ac.in/personnel/sherin-d-r/"
+  },
+  {
+    "name": "Aneena Hakkim Kattumunda",
+    "sortKey": "Aneena Hakkim Kattumunda",
+    "initials": "AHK",
+    "affiliation": "University of Calicut",
+    "slug": "aneena-hakkim-kattumunda",
+    "group": "student"
   }
 ]
