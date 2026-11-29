@@ -65,8 +65,13 @@ h1,h2,h3,h4,h5{font-family:var(--serif);line-height:1.1;margin:0 0 .4em} h2{font
 .participant-group-research .participant-directory-copy :is(h2,h3){font-size:1.12rem}
 .participant-group-students .participant-student-list{margin:0}
 .participant-group-students .participant-student-list li:first-child{border-top:0}
+.participant-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.participant-student-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.8rem}
 @media(max-width:780px){.participant-group-research .participant-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.participant-group-research .participant-directory-grid{grid-template-columns:1fr}}
+
+@media(max-width:780px){.participant-directory-grid,.participant-student-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.participant-directory-grid,.participant-student-list{grid-template-columns:1fr}}
 
 /* Participants page heading and panoramic conference illustration */
 .participants-heading{display:grid;grid-template-columns:minmax(17rem,.9fr) minmax(0,1.4fr);align-items:center;gap:clamp(1rem,3vw,2rem);margin-bottom:1.4rem}
