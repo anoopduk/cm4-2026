@@ -85,3 +85,18 @@ h1,h2,h3,h4,h5{font-family:var(--serif);line-height:1.1;margin:0 0 .4em} h2{font
 
 /* Make chair names immediately legible alongside speaker names. */
 .session-heading .detail,.schedule>.entry>div>.detail,.single-lecture .detail:last-of-type{font-size:1.05rem;font-weight:750;color:var(--accent)}
+
+/* Sponsors */
+.sponsor-section>.edition-title>p{max-width:48rem;color:var(--muted);margin:.7rem 0 0;font:1.08rem/1.55 var(--serif)}
+.sponsor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-top:2rem}
+.sponsor-card{--tier-color:var(--rule);border:1px solid var(--rule);border-top:4px solid var(--tier-color);background:var(--soft);padding:1.4rem;display:flex;flex-direction:column;min-width:0}
+.sponsor-gold{--tier-color:#a5792b}.sponsor-silver{--tier-color:#697a78}
+:root[data-theme=dark] .sponsor-gold{--tier-color:#d3ad65}:root[data-theme=dark] .sponsor-silver{--tier-color:#aabbb7}
+.sponsor-tier{margin:0;color:var(--muted);font-size:.82rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.sponsor-gold .sponsor-tier{color:var(--tier-color)}
+.sponsor-logo{display:flex;align-items:center;justify-content:center;min-height:12rem;margin:1rem 0 1.1rem;padding:1.4rem;background:#fff;border:1px solid var(--rule);text-decoration:none}
+.sponsor-logo:hover{color:inherit}
+.sponsor-logo img{width:min(100%,28rem);height:auto;max-height:8.5rem;object-fit:contain}
+.sponsor-card h3{margin:0;font-size:1.45rem}
+.sponsor-link{align-self:flex-start;margin-top:.25rem;color:var(--button);font-weight:650}
+@media(max-width:680px){.sponsor-grid{grid-template-columns:1fr;gap:1rem}.sponsor-logo{min-height:10rem}.sponsor-logo img{max-height:7rem}}
