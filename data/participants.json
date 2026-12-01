@@ -584,5 +584,13 @@
     "affiliation": "University of Calicut",
     "slug": "aneena-hakkim-kattumunda",
     "group": "student"
+  },
+  {
+    "name": "Suresh C. H.",
+    "sortKey": "Suresh C. H.",
+    "initials": "SCH",
+    "affiliation": "Director, Srinivasa Ramanujan Institute for Basic Sciences (SRIBS), Kottayam",
+    "slug": "suresh-c-h",
+    "profile": "https://sribs.res.in/dr-suresh-c-h/"
   }
 ]
