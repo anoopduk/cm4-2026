@@ -588,9 +588,10 @@
   {
     "name": "Suresh C. H.",
     "sortKey": "Suresh C. H.",
-    "initials": "SCH",
+    "initials": "CHS",
     "affiliation": "Director, Srinivasa Ramanujan Institute for Basic Sciences (SRIBS), Kottayam",
     "slug": "suresh-c-h",
-    "profile": "https://sribs.res.in/dr-suresh-c-h/"
+    "profile": "https://sribs.res.in/dr-suresh-c-h/",
+    "image": "ch-suresh.webp"
   }
 ]
